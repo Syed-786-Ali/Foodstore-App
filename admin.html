@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - FoodStore</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🍽️ FoodStore Admin</a>
+            <div class="nav-links">
+                <a href="admin.html" class="active">Verification</a>
+                <a href="#vendors">Vendors</a>
+                <a href="#users">Users</a>
+            </div>
+            <div class="nav-buttons">
+                <span id="adminEmail" class="user-email"></span>
+                <button id="logoutBtn" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Vendor Verification Queue</h1>
+        <div id="pendingVendors" class="grid"></div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

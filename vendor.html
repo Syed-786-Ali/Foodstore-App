@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - FoodStore</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🍽️ FoodStore</a>
+            <div class="nav-links">
+                <a href="vendor.html" class="active">Dashboard</a>
+                <a href="#items">Items</a>
+                <a href="#orders">Orders</a>
+            </div>
+            <div class="nav-buttons">
+                <span id="vendorEmail" class="user-email"></span>
+                <span id="verifyBadge" class="badge"></span>
+                <button id="logoutBtn" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="verificationAlert" class="alert" style="display:none;">
+            ⏳ Your account is pending verification. You can manage items but they won't be visible to customers until verified.
+        </div>
+
+        <div class="card">
+            <h2>Your Shop Profile</h2>
+            <form id="shopForm">
+                <div class="form-group">
+                    <label>Shop Name *</label>
+                    <input type="text" id="shopName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="shopDescription" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Categories</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="newCategory" class="form-control" placeholder="Add category">
+                        <button type="button" onclick="addCategory()" class="btn btn-outline">Add</button>
+                    </div>
+                    <div id="categoryList" style="margin-top:10px;"></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Shop</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Add New Item</h2>
+            <form id="itemForm">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="itemName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="itemPrice" class="form-control" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="itemCategory" class="form-control" required>
+                        <option value="">Select category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="itemImage" class="form-control" placeholder="https://...">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Item</button>
+            </form>
+        </div>
+
+        <h2>Your Items</h2>
+        <div id="itemsList" class="grid"></div>
+    </div>
+
+    <script type="module" src="js/vendor.js"></script>
+</body>
+</html>
